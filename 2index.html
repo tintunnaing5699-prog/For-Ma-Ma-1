@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ma Ma</title>
+    <style>
+        body {
+            background-color: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Pyidaungsu', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            position: relative; /* Floating hearts အတွက် */
+        }
+
+        /* ပုံများ ထားရန်နေရာ */
+        .slideshow-container {
+            position: relative;
+            width: 80%;
+            max-width: 350px;
+            height: 450px;
+            display: none; /* အစမှာ ဖျောက်ထားမယ် */
+            margin-bottom: 20px;
+            z-index: 10; /* ပုံကို အရှေ့မှာ ထားမယ် */
+        }
+
+        .slideshow-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.4);
+            opacity: 0;
+            animation: slideShow 20s infinite;
+        }
+
+        /* ပုံ ၅ ပုံအတွက် Animation Timing */
+        .slideshow-container img:nth-child(1) { animation-delay: 0s; }
+        .slideshow-container img:nth-child(2) { animation-delay: 4s; }
+        .slideshow-container img:nth-child(3) { animation-delay: 8s; }
+        .slideshow-container img:nth-child(4) { animation-delay: 12s; }
+        .slideshow-container img:nth-child(5) { animation-delay: 16s; }
+
+        @keyframes slideShow {
+            0% { opacity: 0; transform: scale(0.95); }
+            5% { opacity: 1; transform: scale(1); }
+            20% { opacity: 1; }
+            25% { opacity: 0; transform: scale(1.05); }
+            100% { opacity: 0; }
+        }
+
+        /* အစက အသဲပုံ */
+        #start-screen {
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 100px;
+            animation: beat 1.2s infinite;
+        }
+
+        .tap-text {
+            color: #ff4d6d;
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* ချစ်တယ်ဆိုတဲ့ စာသား */
+        #message {
+            color: #590d22;
+            margin-top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            display: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating Hearts Animation */
+        .floating-heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            opacity: 0.8;
+            z-index: 5; /* ပုံရဲ့ နောက်ကွယ်မှာ ရှိမယ် */
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body onclick="startSurprise()">
+
+    <div id="start-screen">
+        <div class="heart-icon">❤</div>
+        <div class="tap-text">မမ ဒီအသဲလေးကို နှိပ်ကြည့်ပါဦး...</div>
+    </div>
+
+    <div class="slideshow-container" id="slideshow">
+        <img src="1.jpg" alt="Photo 1">
+        <img src="2.jpg" alt="Photo 2">
+        <img src="3.jpg" alt="Photo 3">
+        <img src="4.jpg" alt="Photo 4">
+        <img src="5.jpg" alt="Photo 5">
+    </div>
+
+    <h1 id="message">အရမ်းချစ်တယ် မမ ❤</h1>
+
+    <audio id="myAudio">
+        <source src="PUZUE.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let heartInterval; // အသဲပုံထုတ်မယ့် interval ကို သိမ်းရန်
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = '❤';
+            
+            // ကျပန်းနေရာကနေ ထွက်အောင်လုပ်ခြင်း
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // ကျပန်းအရွယ်အစား
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            // ကျပန်းအမြန်နှုန်း
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; // ၂ မှ ၅ စက္ကန့်ကြား
+
+            document.body.appendChild(heart);
+
+            // Animation ပြီးရင် element ကို ပြန်ဖျက်ခြင်း (memory မပြည့်အောင်)
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function startSurprise() {
+            var audio = document.getElementById("myAudio");
+            var slideshow = document.getElementById("slideshow");
+            var message = document.getElementById("message");
+            var startScreen = document.getElementById("start-screen");
+
+            // သီချင်းဖွင့်မယ်
+            audio.play();
+            
+            // Screen ပြောင်းလဲမှုများ
+            startScreen.style.display = "none";
+            slideshow.style.display = "block";
+            message.style.display = "block";
+
+            // အသဲပုံလေးတွေ စထုတ်မယ် (စက္ကန့်ဝက်တိုင်း တစ်ခု)
+            if (!heartInterval) {
+                heartInterval = setInterval(createHeart, 300); 
+            }
+        }
+    </script>
+
+</body>
+</html>
